@@ -1,0 +1,162 @@
+<Window x:Class="TcpServerApp.SmartBinderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             Title="Smart Binder"
+             Height="700" Width="900"
+             FlowDirection="RightToLeft">
+    <Grid Background="#0F172A">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="750" Margin="20" HorizontalAlignment="Stretch">
+                
+                <Border BorderBrush="#334155" BorderThickness="0,0,0,1" Margin="0,0,0,20" Padding="0,0,0,10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🛡" FontSize="24" Foreground="#38BDF8" Margin="0,0,10,0"/>
+                        <TextBlock Text="Smart Binder (المُدمج الذكي المتقدم)" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 1. التطبيق الهدف -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="1. التطبيق الهدف (Target APK)" FontWeight="SemiBold" FontSize="16" Foreground="#E2E8F0" Margin="0,0,0,12"/>
+                        <DockPanel>
+                            <Button Content="تصفح" Width="90" Margin="10,0,0,0" Background="#3B82F6" Foreground="White" BorderThickness="0" Padding="5" Click="BtnBrowseTarget_Click"/>
+                            <TextBox x:Name="txtTargetApk" IsReadOnly="True" Background="#0F172A" Foreground="#94A3B8" BorderBrush="#334155" Padding="8" />
+                        </DockPanel>
+
+                        <!-- معلومات التطبيق والصورة -->
+                        <Grid x:Name="pnlAppInfo" Visibility="Collapsed" Margin="0,15,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Border Grid.Column="0" Width="64" Height="64" CornerRadius="12" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" Margin="0,0,15,0">
+                                <Image x:Name="imgAppIcon" Stretch="Uniform" Margin="4"/>
+                            </Border>
+                            
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="txtDisplayAppName" Text="AppName" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock x:Name="txtDisplayAppPackage" Text="com.example.app" FontSize="13" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                                <TextBlock x:Name="txtDisplayAppVersion" Text="Version: 1.0.0" FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. إعدادات الحمولة -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="2. الحمولة (Payload)" FontWeight="SemiBold" FontSize="16" Foreground="#E2E8F0" Margin="0,0,0,12"/>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <RadioButton x:Name="rbGenerate" Content="توليد حمولة جديدة (Reverse Shell)" IsChecked="True" Foreground="#CBD5E1" Margin="0,0,20,0" Checked="RbPayload_Checked"/>
+                            <RadioButton x:Name="rbSelect" Content="استيراد ملف DEX/APK خارجي" Foreground="#CBD5E1" Checked="RbPayload_Checked"/>
+                        </StackPanel>
+
+                        <!-- قسم الاستيراد -->
+                        <DockPanel x:Name="pnlSelectPayload" Visibility="Collapsed" Margin="0,0,0,15">
+                            <Button Content="تصفح" Width="90" Margin="10,0,0,0" Background="#3B82F6" Foreground="White" BorderThickness="0" Padding="5" Click="BtnBrowsePayload_Click"/>
+                            <TextBox x:Name="txtPayloadPath" IsReadOnly="True" Background="#0F172A" Foreground="#94A3B8" BorderBrush="#334155" Padding="8" />
+                        </DockPanel>
+
+                        <!-- قسم التوليد (المدمج) -->
+                        <Border x:Name="pnlGeneratePayload" Background="#0F172A" CornerRadius="6" Padding="15" BorderBrush="#334155" BorderThickness="1">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="Host (No IP/DNS):" Foreground="#94A3B8" FontSize="13" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtHost" Text="127.0.0.1" Background="#1E293B" Foreground="White" BorderBrush="#475569" Padding="6" />
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Column="1" Margin="5,0,5,0">
+                                        <TextBlock Text="Port:" Foreground="#94A3B8" FontSize="13" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtPort" Text="4444" Background="#1E293B" Foreground="White" BorderBrush="#475569" Padding="6" />
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                                        <TextBlock Text=" Key (C2):" Foreground="#94A3B8" FontSize="13" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtKey" Text="ELITE_KEY" Background="#1E293B" Foreground="#10B981" FontWeight="Bold" BorderBrush="#475569" Padding="6" />
+                                    </StackPanel>
+                                </Grid>
+                                
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="اسم التطبيق المحقون (App Name):" Foreground="#94A3B8" FontSize="13" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtAppName" Text="System Update" Background="#1E293B" Foreground="White" BorderBrush="#475569" Padding="6" />
+                                    </StackPanel>
+                                    
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="اسم الحزمة (Package Name):" Foreground="#94A3B8" FontSize="13" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtPackageName" Text="com.android.sys.kernel" Background="#1E293B" Foreground="White" BorderBrush="#475569" Padding="6" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. خيارات الحقن والأذونات -->
+                 <Border Background="#1E293B" CornerRadius="8" Padding="20" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="3. خيارات الحقن والأذونات (Injection &amp; Permissions)" FontWeight="SemiBold" FontSize="16" Foreground="#E2E8F0" Margin="0,0,0,12"/>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="آلية الحقن (Method):" Foreground="#94A3B8" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cmbInjectionMethod" SelectedIndex="0" Padding="6" Background="#0F172A" Foreground="White" BorderBrush="#334155">
+                                    <ComboBoxItem Content="Application Proxy Hook (Zero-Click Execution) 🚀"/>
+                                    <ComboBoxItem Content="Multidex Injection (Android 36 Ready)"/>
+                                    <ComboBoxItem Content="Smali Hook (Legacy Mode)"/>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Bottom">
+                                <CheckBox x:Name="chkPersistence" Content="تفعيل الثبات (Inject ForegroundService)" Foreground="#10B981" FontWeight="SemiBold" Margin="0,6,0,6" IsChecked="True"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="إدارة الأذونات والتصاريح:" Foreground="#94A3B8" Margin="0,5,0,5"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <RadioButton x:Name="rbMergePerms" Content="الدمج التلقائي الذكي" IsChecked="True" Foreground="#CBD5E1" Margin="0,0,20,0"/>
+                            <RadioButton x:Name="rbSpecifyPerms" Content="تحديد أذونات صريحة (Custom)" Foreground="#CBD5E1" Checked="RbPerms_Checked" Unchecked="RbPerms_Checked"/>
+                        </StackPanel>
+                        
+                        <TextBox x:Name="txtExtraPerms" Visibility="Collapsed" Background="#0F172A" Foreground="#38BDF8" BorderBrush="#334155" Padding="8" TextWrapping="Wrap" MinHeight="60"
+                                 Text="android.permission.CAMERA, android.permission.RECORD_AUDIO, android.permission.READ_CONTACTS" 
+                                 ToolTip="افصل بين الأذونات بفاصلة"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- زر الإطلاق -->
+                <Button Content="🚀 بدء عملية الدمج الذكي" Height="50" Background="#10B981" Foreground="White" FontSize="18" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="BtnBind_Click"/>
+                
+                <!-- شريط الحالة -->
+                <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,20,0,0">
+                    <TextBlock x:Name="txtStatus" Text="بانتظار الإدخال..." Foreground="#64748B" FontSize="14" HorizontalAlignment="Center" FontWeight="Medium"/>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
